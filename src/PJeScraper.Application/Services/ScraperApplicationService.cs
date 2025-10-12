@@ -31,7 +31,6 @@ public class ScraperApplicationService
         {
             _logger.LogInformation("Iniciando processo de scraping");
 
-            // Carregar processos existentes
             var processosExistentes = await _excelService.CarregarDadosExistentesAsync(
                 _configuracao.CaminhoArquivoSaida, cancellationToken);
 
@@ -39,7 +38,6 @@ public class ScraperApplicationService
                 .Select(p => p.NumeroProcesso)
                 .ToHashSet();
 
-            // Ler processos da planilha de entrada
             var todosProcessos = await _excelService.LerProcessosAsync(
                 _configuracao.CaminhoArquivoEntrada, cancellationToken);
 
@@ -74,7 +72,6 @@ public class ScraperApplicationService
                         numeroProcesso, cancellationToken);
                     resultados.Add(processo);
 
-                    // Salvar a cada 10 processos
                     if (contador % 10 == 0)
                     {
                         await SalvarResultadosParciais(resultados, processosExistentes);
@@ -91,14 +88,12 @@ public class ScraperApplicationService
                     });
                 }
 
-                // Delay entre processos
                 if (contador < processosNovos.Count)
                 {
                     await Task.Delay(TimeSpan.FromSeconds(_configuracao.DelayEntreProcessos), cancellationToken);
                 }
             }
 
-            // Salvar resultados finais
             await SalvarResultadosParciais(resultados, processosExistentes);
 
             _logger.LogInformation("Processo de scraping concluído com sucesso");
