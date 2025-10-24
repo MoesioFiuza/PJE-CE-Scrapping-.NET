@@ -42,7 +42,7 @@ class Program
             Log.CloseAndFlush();
         }
     }
-
+    // Amanda so manda fumo
     private static IConfiguration GetConfiguration()
     {
         return new ConfigurationBuilder()
